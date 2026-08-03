@@ -700,6 +700,98 @@ body::before{content:"";position:fixed;inset:0;z-index:-50;pointer-events:none;
   .slide:last-child{page-break-after:avoid!important}
 }
 @media (max-width:960px){.pgrid{grid-template-columns:1fr!important}.mgrid,.kpis,.kb{grid-template-columns:1fr 1fr}.drow{grid-template-columns:1fr}.appside{display:none}}
+
+/* ═══ SLIDES ADICIONAIS · "Porquê a GM Flow" (tokens já existentes, sem novos) ═══ */
+
+/* ── SLIDE 1 · lista interrogativa ── */
+.qlist{width:100%;max-width:880px;margin-top:16px;border-top:1px solid var(--border)}
+.qrow{border-bottom:1px solid var(--border);padding:14px 6px;cursor:pointer;
+  transition:opacity .35s ease,background .2s ease}
+.qrow:hover{background:rgba(124,90,224,.028)}
+.qlist.has-open .qrow{opacity:.4}
+.qlist.has-open .qrow.on{opacity:1}
+.qr-head{display:flex;align-items:flex-start;gap:14px}
+.qr-n{font-family:'DM Mono';font-size:10px;letter-spacing:.15em;color:var(--accent);flex-shrink:0;padding-top:7px}
+.qr-body{flex:1;min-width:0}
+.qr-q{font-family:'Playfair Display',serif;font-size:clamp(17px,1.75vw,22px);font-weight:600;
+  color:var(--dark);line-height:1.25;margin-bottom:3px}
+.qr-a{font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.5}
+.qr-more{font-family:'DM Mono';font-size:9.5px;letter-spacing:.1em;color:var(--accent);
+  flex-shrink:0;opacity:.6;transition:opacity .2s;padding-top:8px;white-space:nowrap}
+.qr-more::after{content:'ver detalhe →'}
+.qrow:hover .qr-more{opacity:1}
+.qrow.on .qr-more{opacity:1}
+.qrow.on .qr-more::after{content:'fechar ×'}
+.qr-exp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.2,.8,.2,1)}
+.qrow.on .qr-exp{grid-template-rows:1fr}
+.qr-expi{overflow:hidden;min-height:0}
+.qr-d{font-size:12.5px;color:var(--text);line-height:1.6;font-weight:300;margin-top:10px;max-width:640px}
+.qr-pts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:5px 20px;margin-top:9px;padding-bottom:3px}
+.qr-pts li{font-size:11.5px;color:var(--muted);line-height:1.45;padding-left:15px;position:relative}
+.qr-pts li::before{content:'✓';position:absolute;left:0;top:0;color:var(--ok);font-size:10px}
+
+/* ── SLIDE 2 · split assimétrico de prova ── */
+.pfgrid{display:grid;grid-template-columns:40fr 60fr;gap:0;width:100%;max-width:1040px;
+  margin-top:12px;align-items:start}
+.pf-left{padding-right:30px}
+.pf-right{padding-left:30px;border-left:1px solid var(--border)}
+.pf-name{display:block;font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:var(--dark);line-height:1.2}
+.pf-role{display:block;font-size:12px;color:var(--muted);font-weight:300;margin-top:2px}
+.pf-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.pf-chip{font-family:'DM Mono';font-size:9px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--accent);background:var(--gp-l);border-radius:12px;padding:4px 9px;line-height:1.35}
+.pf-text{font-size:12.5px;color:var(--text);line-height:1.6;font-weight:300;margin-top:13px}
+.pf-stats{display:flex;gap:26px;margin-top:15px;padding-top:14px;border-top:1px solid var(--border)}
+.pf-sv{display:block;font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--accent);line-height:1}
+.pf-sl{display:block;font-size:11px;color:var(--muted);line-height:1.4;margin-top:4px;max-width:130px}
+.pf-foot{font-size:11.5px;color:var(--muted);line-height:1.55;font-weight:300;margin-top:14px;
+  padding-top:12px;border-top:1px solid var(--border)}
+.pf-rt{font-family:'Playfair Display',serif;font-size:clamp(18px,2vw,24px);font-weight:600;
+  color:var(--dark);line-height:1.25}
+.pf-rs{font-size:12.5px;color:var(--muted);font-weight:300;line-height:1.55;margin-top:5px}
+.pf-log{margin-top:14px;position:relative}
+.pf-li{display:flex;align-items:flex-start;gap:12px;padding:7px 0;position:relative}
+.pf-li::before{content:'';position:absolute;left:9px;top:24px;bottom:-7px;width:1px;background:var(--border)}
+.pf-li:last-child::before{display:none}
+.pf-ln{width:19px;height:19px;border-radius:50%;background:var(--grad);color:#fff;
+  font-family:'DM Mono';font-size:8.5px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;position:relative;z-index:1}
+.pf-lc{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px}
+.pf-lt{font-size:13px;font-weight:600;color:var(--dark);line-height:1.35}
+.pf-ld{font-size:11.5px;color:var(--muted);font-weight:300;line-height:1.4;flex:1;min-width:150px}
+.pf-close{margin-top:14px;padding:12px 16px;border-left:3px solid var(--accent);
+  background:var(--gp-l);border-radius:0 10px 10px 0;font-size:12px;color:var(--text);
+  line-height:1.6;font-weight:300}
+
+@media (max-width:1100px){
+  .pf-left{padding-right:22px}.pf-right{padding-left:22px}
+  .pf-stats{gap:18px}.pf-sv{font-size:26px}
+}
+/* ecrãs mais estreitos ou baixos: comprimir sem colapsar o split */
+@media (max-width:1100px),(max-height:780px){
+  .pfgrid{margin-top:8px}
+  .pf-name{font-size:17.5px}
+  .pf-chips{margin-top:9px}
+  .pf-chip{padding:3px 8px}
+  .pf-text{font-size:12px;margin-top:10px;line-height:1.55}
+  .pf-stats{margin-top:11px;padding-top:11px}
+  .pf-sl{font-size:10.5px}
+  .pf-foot{margin-top:10px;padding-top:10px;font-size:11px}
+  .pf-rs{font-size:12px}
+  .pf-log{margin-top:10px}
+  .pf-li{padding:5px 0}
+  .pf-lt{font-size:12.5px}
+  .pf-close{margin-top:11px;padding:10px 14px;font-size:11.5px;line-height:1.55}
+  .qlist{margin-top:12px}
+  .qrow{padding:12px 6px}
+}
+@media (max-width:860px){
+  .pfgrid{grid-template-columns:1fr;gap:18px}
+  .pf-left{padding-right:0}
+  .pf-right{padding-left:0;border-left:none;border-top:1px solid var(--border);padding-top:16px}
+  .qr-pts{grid-template-columns:1fr}
+  .qr-more{display:none}
+}
 </style>
 </head>
 <body>
@@ -1308,6 +1400,60 @@ const DECK = {
         {pos:"down",t:"Escopo + estimativas",p:"Custo, prazo e roadmap faseado."},
         {pos:"up",t:"Apresentação final",p:"Tudo entregue para decidirem.",highlight:true}
       ] },
+
+    /* ═══════════ PORQUÊ A GM FLOW · dois slides tipográficos ═══════════ */
+    { type:"qlist", label:"Porquê a GM Flow",
+      titleHtml:"Três perguntas a fazer a <em>quem vos vai implementar o projeto</em>",
+      intro:"Façam-nas a todos os fornecedores que estão a ouvir. As duas primeiras respostas estão escritas no contrato que já têm.",
+      rows:[
+        {n:"01", q:"O que acontece se falharem o prazo?", a:"Devolvemos 100% do valor do projeto.",
+         detail:"O preço e a data de entrega ficam fixos em contrato antes de escrevermos uma linha de código. Só conseguimos garantir isto porque a consultoria fecha o escopo primeiro.",
+         points:[
+           "Preço fechado, não bolsa de horas que cresce a meio",
+           "Data de entrega definida no fim da consultoria, com escopo fechado",
+           "Atraso da nossa responsabilidade, devolução integral",
+           "Condições escritas no contrato que já têm em mãos"
+         ]},
+        {n:"02", q:"De quem fica o sistema no fim?", a:"Vosso. Código, dados, acessos e documentação.",
+         detail:"Corre na vossa infraestrutura, com as vossas credenciais. Já sentiram o que é depender de plataformas fechadas com a Vodafone e a MEO. Connosco não repetem isso.",
+         points:[
+           "Sem licença de utilização, é vosso desde o primeiro dia",
+           "Documentos sempre duplicados numa drive vossa",
+           "Manutenção aberta a qualquer equipa de engenharia",
+           "Se um dia quiserem continuar sem nós, continuam"
+         ]},
+        {n:"03", q:"Que peso vai ter este projeto para vocês?", a:"Um em cinco. Nunca aceitamos mais.",
+         detail:"Uma consultora grande tem dezenas de projetos abertos ao mesmo tempo e o vosso é mais uma linha na folha. Somos vinte pessoas e nunca temos mais de cinco projetos em simultâneo. Se o vosso correr mal, não há outros trinta a compensar.",
+         points:[
+           "Cinco projetos em simultâneo, no máximo",
+           "Consultor dedicado durante toda a consultoria",
+           "Reuniões de acompanhamento mensais depois da entrega",
+           "Em Portugal o mercado é pequeno. Um erro custa-nos a reputação toda."
+         ]}
+      ] },
+
+    { type:"proof", label:"Porquê a GM Flow",
+      titleHtml:"E as razões para <em>acreditarem que cumprimos</em>",
+      left:{
+        name:"Mateus Aguiar", role:"cofundador e responsável técnico",
+        chips:["Programa desde os 8 anos","Seleção nacional de cibersegurança, últimos 3 anos","Presente no vosso projeto"],
+        text:"O mercado tem dois perfis: quem domina IA mas não escreve código sólido, e quem escreve código sólido mas não acompanhou a IA. Vão trabalhar dentro de plataformas fechadas da Vodafone e da MEO, com dois fatores e dados de clientes pelo meio. Isso exige quem perceba de acessos e de segurança, não só de automações.",
+        stats:[
+          {v:"50+",l:"empresas com processos analisados"},
+          {v:"15",l:"clientes na área da contabilidade"}
+        ],
+        foot:"Trabalhamos com este tipo de automações desde novembro de 2022, quando o ChatGPT saiu ao público pela primeira vez." },
+      right:{
+        title:"Já usaram as nossas automações sem saber",
+        sub:"Tudo isto aconteceu entre a chamada do nosso comercial e este documento. Podem confirmar no vosso email.",
+        log:[
+          {t:"Chamada do nosso comercial",d:"gravada e transcrita automaticamente"},
+          {t:"Email de marcação, na hora",d:"enviado sozinho, já com os vossos dados"},
+          {t:"Evento no Google Calendar",d:"criado, nomeado e descrito com base no que foi dito na chamada"},
+          {t:"Email de confirmação, 30 minutos antes",d:"para reduzir faltas"},
+          {t:"Esta apresentação",d:"construída a partir da gravação da primeira reunião e revista por nós antes de vos chegar"}
+        ],
+        close:"Nada disto é um agente à solta. São automações estruturadas e planeadas ao detalhe, com validação humana nos pontos onde uma decisão errada custa dinheiro. Construímos para nós antes de vender a alguém." } },
 
     { type:"price", mode:"single", label:"O investimento",
       titleHtml:"Uma consultoria. Um <em>plano concreto.</em>",
@@ -1924,6 +2070,70 @@ function elTimeline(b){
       </div></div></div></div>`;}
 
 const RENDER={cover:elCover,ask:elAsk,problems:elProblems,app:elApp,phases:elPhases,timeline:elTimeline,guarantees:elGuarantees,price:elPrice,steps:elSteps,cases:elCases,needs:elNeeds,pains:elPains};
+
+/* ═══ RENDERERS ADICIONAIS · "Porquê a GM Flow" ═══
+   Acrescentados a pedido: dois blocos tipográficos (qlist, proof).
+   Não alteram nenhum renderer nem widget já existente do motor.        */
+
+function elQList(b,id){
+  const rows=(b.rows||[]).map((r,i)=>`
+    <div class="qrow" id="qr-${id}-${i}" onclick="qlToggle('${id}',${i})">
+      <div class="qr-head">
+        <span class="qr-n">${r.n||''}</span>
+        <div class="qr-body">
+          <h3 class="qr-q">${r.q||''}</h3>
+          <p class="qr-a">${r.a||''}</p>
+          <div class="qr-exp"><div class="qr-expi">
+            ${r.detail?`<p class="qr-d">${r.detail}</p>`:''}
+            ${r.points?`<ul class="qr-pts">${r.points.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}
+          </div></div>
+        </div>
+        <span class="qr-more"></span>
+      </div>
+    </div>`).join('');
+  return `<div class="slide"><div class="wide"><div class="tc-center">
+    ${b.label?`<p class="slbl">${b.label}</p>`:''}
+    <h2 class="stitle">${b.titleHtml||''}</h2>
+    ${b.intro?`<p class="sbody" style="margin:0 auto">${b.intro}</p>`:''}
+    </div><div class="qlist" id="ql-${id}">${rows}</div></div></div>`;
+}
+function qlToggle(id,i){
+  const wrap=document.getElementById('ql-'+id);
+  const row=document.getElementById('qr-'+id+'-'+i);
+  if(!wrap||!row)return;
+  const wasOpen=row.classList.contains('on');
+  wrap.querySelectorAll('.qrow').forEach(r=>r.classList.remove('on'));
+  if(wasOpen){wrap.classList.remove('has-open');}
+  else{row.classList.add('on');wrap.classList.add('has-open');}
+}
+
+function elProof(b,id){
+  const L=b.left||{},R=b.right||{};
+  const chips=(L.chips||[]).map(c=>`<span class="pf-chip">${c}</span>`).join('');
+  const stats=(L.stats||[]).map(s=>`<div><span class="pf-sv">${s.v}</span><span class="pf-sl">${s.l}</span></div>`).join('');
+  const log=(R.log||[]).map((x,i)=>`<div class="pf-li"><span class="pf-ln">${String(i+1).padStart(2,'0')}</span>
+      <div class="pf-lc"><span class="pf-lt">${x.t}</span><span class="pf-ld">${x.d||''}</span></div></div>`).join('');
+  return `<div class="slide"><div class="wide"><div class="tc-center">
+    ${b.label?`<p class="slbl">${b.label}</p>`:''}
+    <h2 class="stitle">${b.titleHtml||''}</h2></div>
+    <div class="pfgrid">
+      <div class="pf-left">
+        <span class="pf-name">${L.name||''}</span><span class="pf-role">${L.role||''}</span>
+        ${chips?`<div class="pf-chips">${chips}</div>`:''}
+        ${L.text?`<p class="pf-text">${L.text}</p>`:''}
+        ${stats?`<div class="pf-stats">${stats}</div>`:''}
+        ${L.foot?`<p class="pf-foot">${L.foot}</p>`:''}
+      </div>
+      <div class="pf-right">
+        <h3 class="pf-rt">${R.title||''}</h3>
+        ${R.sub?`<p class="pf-rs">${R.sub}</p>`:''}
+        ${log?`<div class="pf-log">${log}</div>`:''}
+        ${R.close?`<p class="pf-close">${R.close}</p>`:''}
+      </div>
+    </div></div></div>`;
+}
+
+RENDER.qlist=elQList; RENDER.proof=elProof;
 
 function mountLogos(){
   const slot=document.getElementById('clientLogoSlot');const m=DECK.meta||{};
